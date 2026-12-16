@@ -17,6 +17,9 @@ public abstract class Module {
 
     public void toggle() {
         setEnabled(!enabled);
+        if (Minecraft.getInstance() != null && Minecraft.getInstance().player != null) {
+            com.jarvibe.util.Toasts.add(name + (enabled ? " ON" : " OFF"));
+        }
     }
 
     public void setEnabled(boolean value) {

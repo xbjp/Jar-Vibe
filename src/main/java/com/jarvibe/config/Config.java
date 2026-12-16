@@ -3,6 +3,8 @@ package com.jarvibe.config;
 import com.jarvibe.JarVibeClient;
 import com.jarvibe.feature.CloudsOffModule;
 import com.jarvibe.feature.FpsBoostModule;
+import com.jarvibe.feature.LowSpecModule;
+import com.jarvibe.gui.ClickGuiScreen;
 import com.jarvibe.module.HudModule;
 import com.jarvibe.module.Module;
 import com.jarvibe.module.ModuleManager;
@@ -31,18 +33,28 @@ public class Config {
 
     public static class Root {
         public int accent = 0;
+        public int hudPanelX = 24;
+        public int hudPanelY = 24;
+        public int perfPanelX = 190;
+        public int perfPanelY = 24;
         public Boolean boostVsync = null;
         public Integer boostLimit = null;
         public String boostClouds = null;
+        public LowSpecModule.Saved lowSpec = null;
         public Map<String, State> modules = new LinkedHashMap<>();
     }
 
     public static void save(ModuleManager modules) {
         Root root = new Root();
         root.accent = JarVibeClient.accentIndex;
+        root.hudPanelX = ClickGuiScreen.hudPanelX;
+        root.hudPanelY = ClickGuiScreen.hudPanelY;
+        root.perfPanelX = ClickGuiScreen.perfPanelX;
+        root.perfPanelY = ClickGuiScreen.perfPanelY;
         root.boostVsync = FpsBoostModule.savedVsync;
         root.boostLimit = FpsBoostModule.savedLimit;
         root.boostClouds = CloudsOffModule.savedClouds;
+        root.lowSpec = LowSpecModule.saved;
         for (Module module : modules.all()) {
             State state = new State();
             state.enabled = module.enabled;
@@ -81,6 +93,11 @@ public class Config {
         FpsBoostModule.savedVsync = root.boostVsync;
         FpsBoostModule.savedLimit = root.boostLimit;
         CloudsOffModule.savedClouds = root.boostClouds;
+        LowSpecModule.saved = root.lowSpec;
+        ClickGuiScreen.hudPanelX = root.hudPanelX;
+        ClickGuiScreen.hudPanelY = root.hudPanelY;
+        ClickGuiScreen.perfPanelX = root.perfPanelX;
+        ClickGuiScreen.perfPanelY = root.perfPanelY;
         for (Map.Entry<String, State> entry : root.modules.entrySet()) {
             Module module = modules.get(entry.getKey());
             State state = entry.getValue();

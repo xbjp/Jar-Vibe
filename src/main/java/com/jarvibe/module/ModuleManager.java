@@ -38,6 +38,16 @@ public class ModuleManager {
         return hud;
     }
 
+    public List<Module> featureModules() {
+        List<Module> features = new ArrayList<>();
+        for (Module module : modules.values()) {
+            if (!(module instanceof HudModule)) {
+                features.add(module);
+            }
+        }
+        return features;
+    }
+
     public void renderAll(GuiGraphics g, Minecraft mc) {
         for (Module module : modules.values()) {
             if (module instanceof HudModule hudModule && hudModule.enabled) {

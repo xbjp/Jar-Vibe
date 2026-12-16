@@ -4,6 +4,7 @@ import com.jarvibe.config.Config;
 import com.jarvibe.feature.CloudsOffModule;
 import com.jarvibe.feature.CustomMenuModule;
 import com.jarvibe.feature.FpsBoostModule;
+import com.jarvibe.feature.LowSpecModule;
 import com.jarvibe.feature.ParticlesOffModule;
 import com.jarvibe.gui.ClickGuiScreen;
 import com.jarvibe.hud.ArmorModule;
@@ -33,7 +34,7 @@ import org.lwjgl.glfw.GLFW;
 
 public class JarVibeClient implements ClientModInitializer {
     public static final String MOD_ID = "jarvibe";
-    public static final String VERSION = "1.2.0";
+    public static final String VERSION = "1.3.0";
     public static final int TEXT = 0xFFF3F3F3;
     public static final int MUTED = 0xFF858585;
     public static final int PANEL_BG = 0xE0101010;
@@ -75,6 +76,7 @@ public class JarVibeClient implements ClientModInitializer {
         modules.add(new SessionModule());
         modules.add(new KeystrokesModule());
         modules.add(new FpsBoostModule());
+        modules.add(new LowSpecModule());
         modules.add(new CloudsOffModule());
         modules.add(new ParticlesOffModule());
         modules.add(new CustomMenuModule());
