@@ -25,7 +25,6 @@ public class PingModule extends HudModule {
                 }
             }
         }
-        String text = "Ping " + latency + "ms";
-        panel(g, mc, text, JarVibeClient.TEXT);
+        panel(g, mc, "Ping " + latency + "ms", JarVibeClient.TEXT);
     }
 }

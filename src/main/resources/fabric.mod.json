@@ -9,6 +9,9 @@
   ],
   "license": "MIT",
   "environment": "client",
+  "mixins": [
+    "jarvibe.mixins.json"
+  ],
   "entrypoints": {
     "client": [
       "com.jarvibe.JarVibeClient"

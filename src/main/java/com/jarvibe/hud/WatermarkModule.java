@@ -16,7 +16,7 @@ public class WatermarkModule extends HudModule {
         width = mc.font.width(text) + 12;
         height = mc.font.lineHeight + 6;
         drawPanelBg(g, x, y, width, height, false);
-        g.fill(x, y, x + width, y + 2, JarVibeClient.ACCENT);
+        g.fill(x, y, x + width, y + 2, JarVibeClient.getAccent());
         g.drawString(mc.font, text, x + 6, y + 4, JarVibeClient.TEXT, true);
     }
 }

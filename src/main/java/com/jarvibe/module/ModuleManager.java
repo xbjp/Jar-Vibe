@@ -10,28 +10,38 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 
 public class ModuleManager {
-    private final Map<String, HudModule> modules = new LinkedHashMap<>();
+    private final Map<String, Module> modules = new LinkedHashMap<>();
 
-    public void add(HudModule module) {
+    public void add(Module module) {
         modules.put(module.name, module);
     }
 
-    public HudModule get(String name) {
+    public Module get(String name) {
         return modules.get(name);
     }
 
-    public Collection<HudModule> all() {
+    public Collection<Module> all() {
         return modules.values();
     }
 
-    public List<HudModule> list() {
+    public List<Module> list() {
         return new ArrayList<>(modules.values());
     }
 
+    public List<HudModule> hudModules() {
+        List<HudModule> hud = new ArrayList<>();
+        for (Module module : modules.values()) {
+            if (module instanceof HudModule hudModule) {
+                hud.add(hudModule);
+            }
+        }
+        return hud;
+    }
+
     public void renderAll(GuiGraphics g, Minecraft mc) {
-        for (HudModule module : modules.values()) {
-            if (module.enabled) {
-                module.render(g, mc);
+        for (Module module : modules.values()) {
+            if (module instanceof HudModule hudModule && hudModule.enabled) {
+                hudModule.render(g, mc);
             }
         }
     }

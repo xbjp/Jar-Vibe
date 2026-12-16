@@ -4,16 +4,14 @@ import com.jarvibe.JarVibeClient;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 
-public abstract class HudModule {
-    public final String name;
-    public boolean enabled = true;
+public abstract class HudModule extends Module {
     public int x;
     public int y;
     public int width = 60;
     public int height = 13;
 
     protected HudModule(String name, int x, int y) {
-        this.name = name;
+        super(name);
         this.x = x;
         this.y = y;
     }
@@ -29,7 +27,7 @@ public abstract class HudModule {
 
     protected void drawPanelBg(GuiGraphics g, int px, int py, int pw, int ph, boolean hovered) {
         g.fill(px, py, px + pw, py + ph, JarVibeClient.PANEL_BG);
-        int line = hovered ? JarVibeClient.ACCENT : JarVibeClient.PANEL_LINE;
+        int line = hovered ? JarVibeClient.getAccent() : JarVibeClient.PANEL_LINE;
         g.fill(px, py, px + pw, py + 1, line);
         g.fill(px, py + ph - 1, px + pw, py + ph, line);
         g.fill(px, py, px + 1, py + ph, line);

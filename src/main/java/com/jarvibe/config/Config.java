@@ -1,6 +1,8 @@
 package com.jarvibe.config;
 
+import com.jarvibe.JarVibeClient;
 import com.jarvibe.module.HudModule;
+import com.jarvibe.module.Module;
 import com.jarvibe.module.ModuleManager;
 import net.fabricmc.loader.api.FabricLoader;
 
@@ -12,6 +14,7 @@ import java.util.Map;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.reflect.TypeToken;
 
 public class Config {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -21,20 +24,30 @@ public class Config {
         public boolean enabled = true;
         public int x;
         public int y;
+        public int key = -1;
+    }
+
+    public static class Root {
+        public int accent = 0;
+        public Map<String, State> modules = new LinkedHashMap<>();
     }
 
     public static void save(ModuleManager modules) {
-        Map<String, State> data = new LinkedHashMap<>();
-        for (HudModule module : modules.all()) {
+        Root root = new Root();
+        root.accent = JarVibeClient.accentIndex;
+        for (Module module : modules.all()) {
             State state = new State();
             state.enabled = module.enabled;
-            state.x = module.x;
-            state.y = module.y;
-            data.put(module.name, state);
+            state.key = module.keyCode;
+            if (module instanceof HudModule hud) {
+                state.x = hud.x;
+                state.y = hud.y;
+            }
+            root.modules.put(module.name, state);
         }
         try {
             Files.createDirectories(PATH.getParent());
-            Files.writeString(PATH, GSON.toJson(data));
+            Files.writeString(PATH, GSON.toJson(root));
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -44,32 +57,31 @@ public class Config {
         if (!Files.exists(PATH)) {
             return;
         }
+        Root root;
         try {
-            String json = Files.readString(PATH);
-            Map<String, State> data = GSON.fromJson(json, LinkedTypeToken.TYPE);
-            if (data == null) {
-                return;
-            }
-            for (Map.Entry<String, State> entry : data.entrySet()) {
-                HudModule module = modules.get(entry.getKey());
-                if (module == null) {
-                    continue;
-                }
-                State state = entry.getValue();
-                if (state == null) {
-                    continue;
-                }
-                module.enabled = state.enabled;
-                module.x = state.x;
-                module.y = state.y;
-            }
+            root = GSON.fromJson(Files.readString(PATH), Root.class);
         } catch (Exception e) {
             e.printStackTrace();
+            return;
         }
-    }
-
-    private static final class LinkedTypeToken {
-        static final java.lang.reflect.Type TYPE = new com.google.gson.reflect.TypeToken<LinkedHashMap<String, State>>() {
-        }.getType();
+        if (root == null) {
+            return;
+        }
+        if (root.accent >= 0 && root.accent < JarVibeClient.ACCENTS.length) {
+            JarVibeClient.accentIndex = root.accent;
+        }
+        for (Map.Entry<String, State> entry : root.modules.entrySet()) {
+            Module module = modules.get(entry.getKey());
+            State state = entry.getValue();
+            if (module == null || state == null) {
+                continue;
+            }
+            module.keyCode = state.key;
+            module.setEnabled(state.enabled);
+            if (module instanceof HudModule hud) {
+                hud.x = state.x;
+                hud.y = state.y;
+            }
+        }
     }
 }

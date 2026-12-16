@@ -11,7 +11,7 @@ public class KeystrokesModule extends HudModule {
     private static final int GAP = 2;
 
     public KeystrokesModule() {
-        super("Keystrokes", 6, 122);
+        super("Keystrokes", 6, 176);
     }
 
     @Override
@@ -50,8 +50,8 @@ public class KeystrokesModule extends HudModule {
     }
 
     private void key(GuiGraphics g, Minecraft mc, int kx, int ky, int kw, int kh, String label, boolean pressed) {
-        int bg = pressed ? JarVibeClient.ACCENT : JarVibeClient.PANEL_BG;
-        int line = pressed ? JarVibeClient.ACCENT : JarVibeClient.PANEL_LINE;
+        int bg = pressed ? JarVibeClient.getAccent() : JarVibeClient.PANEL_BG;
+        int line = pressed ? JarVibeClient.getAccent() : JarVibeClient.PANEL_LINE;
         int fg = pressed ? 0xFF090909 : JarVibeClient.MUTED;
         g.fill(kx, ky, kx + kw, ky + kh, bg);
         g.fill(kx, ky, kx + kw, ky + 1, line);
