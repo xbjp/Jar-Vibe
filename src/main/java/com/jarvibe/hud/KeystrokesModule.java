@@ -11,7 +11,7 @@ public class KeystrokesModule extends HudModule {
     private static final int GAP = 2;
 
     public KeystrokesModule() {
-        super("Keystrokes", 6, 176);
+        super("Keystrokes", 6, 246);
     }
 
     @Override

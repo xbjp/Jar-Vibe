@@ -1,20 +1,25 @@
 package com.jarvibe;
 
 import com.jarvibe.config.Config;
+import com.jarvibe.feature.CloudsOffModule;
 import com.jarvibe.feature.CustomMenuModule;
 import com.jarvibe.feature.FpsBoostModule;
 import com.jarvibe.feature.ParticlesOffModule;
 import com.jarvibe.gui.ClickGuiScreen;
 import com.jarvibe.hud.ArmorModule;
+import com.jarvibe.hud.BiomeModule;
 import com.jarvibe.hud.ClockModule;
 import com.jarvibe.hud.CoordsModule;
 import com.jarvibe.hud.CpsModule;
+import com.jarvibe.hud.DurabilityModule;
 import com.jarvibe.hud.FpsModule;
 import com.jarvibe.hud.KeystrokesModule;
 import com.jarvibe.hud.PingModule;
 import com.jarvibe.hud.ServerModule;
+import com.jarvibe.hud.SessionModule;
 import com.jarvibe.hud.SpeedModule;
 import com.jarvibe.hud.WatermarkModule;
+import com.jarvibe.hud.WorldTimeModule;
 import com.jarvibe.module.Module;
 import com.jarvibe.module.ModuleManager;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -28,7 +33,7 @@ import org.lwjgl.glfw.GLFW;
 
 public class JarVibeClient implements ClientModInitializer {
     public static final String MOD_ID = "jarvibe";
-    public static final String VERSION = "1.1.0";
+    public static final String VERSION = "1.2.0";
     public static final int TEXT = 0xFFF3F3F3;
     public static final int MUTED = 0xFF858585;
     public static final int PANEL_BG = 0xE0101010;
@@ -64,8 +69,13 @@ public class JarVibeClient implements ClientModInitializer {
         modules.add(new ArmorModule());
         modules.add(new SpeedModule());
         modules.add(new ServerModule());
+        modules.add(new BiomeModule());
+        modules.add(new WorldTimeModule());
+        modules.add(new DurabilityModule());
+        modules.add(new SessionModule());
         modules.add(new KeystrokesModule());
         modules.add(new FpsBoostModule());
+        modules.add(new CloudsOffModule());
         modules.add(new ParticlesOffModule());
         modules.add(new CustomMenuModule());
         Config.load(modules);

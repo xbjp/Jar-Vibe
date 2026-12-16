@@ -4,8 +4,8 @@ import com.jarvibe.module.Module;
 import net.minecraft.client.Minecraft;
 
 public class FpsBoostModule extends Module {
-    private Boolean savedVsync = null;
-    private Integer savedLimit = null;
+    public static Boolean savedVsync = null;
+    public static Integer savedLimit = null;
     private boolean pendingApply = false;
 
     public FpsBoostModule() {
@@ -20,25 +20,41 @@ public class FpsBoostModule extends Module {
 
     @Override
     protected void onDisabled() {
-        Minecraft mc = Minecraft.getInstance();
-        if (mc != null && savedVsync != null) {
-            mc.options.enableVsync().set(savedVsync);
-            mc.options.framerateLimit().set(savedLimit);
-        }
-        savedVsync = null;
-        savedLimit = null;
+        restore();
         pendingApply = false;
     }
 
     @Override
     public void onFirstTick(Minecraft mc) {
-        if (!pendingApply || mc.options == null) {
+        if (mc.options == null) {
             return;
         }
-        savedVsync = mc.options.enableVsync().get();
-        savedLimit = mc.options.framerateLimit().get();
-        mc.options.enableVsync().set(false);
-        mc.options.framerateLimit().set(260);
+        if (enabled) {
+            if (!pendingApply) {
+                return;
+            }
+            if (savedVsync == null) {
+                savedVsync = mc.options.enableVsync().get();
+            }
+            if (savedLimit == null) {
+                savedLimit = mc.options.framerateLimit().get();
+            }
+            mc.options.enableVsync().set(false);
+            mc.options.framerateLimit().set(260);
+            pendingApply = false;
+        } else if (savedVsync != null) {
+            restore();
+        }
+    }
+
+    private void restore() {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc != null && mc.options != null && savedVsync != null && savedLimit != null) {
+            mc.options.enableVsync().set(savedVsync);
+            mc.options.framerateLimit().set(savedLimit);
+            savedVsync = null;
+            savedLimit = null;
+        }
         pendingApply = false;
     }
 }

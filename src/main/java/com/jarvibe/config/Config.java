@@ -1,6 +1,8 @@
 package com.jarvibe.config;
 
 import com.jarvibe.JarVibeClient;
+import com.jarvibe.feature.CloudsOffModule;
+import com.jarvibe.feature.FpsBoostModule;
 import com.jarvibe.module.HudModule;
 import com.jarvibe.module.Module;
 import com.jarvibe.module.ModuleManager;
@@ -29,12 +31,18 @@ public class Config {
 
     public static class Root {
         public int accent = 0;
+        public Boolean boostVsync = null;
+        public Integer boostLimit = null;
+        public String boostClouds = null;
         public Map<String, State> modules = new LinkedHashMap<>();
     }
 
     public static void save(ModuleManager modules) {
         Root root = new Root();
         root.accent = JarVibeClient.accentIndex;
+        root.boostVsync = FpsBoostModule.savedVsync;
+        root.boostLimit = FpsBoostModule.savedLimit;
+        root.boostClouds = CloudsOffModule.savedClouds;
         for (Module module : modules.all()) {
             State state = new State();
             state.enabled = module.enabled;
@@ -70,6 +78,9 @@ public class Config {
         if (root.accent >= 0 && root.accent < JarVibeClient.ACCENTS.length) {
             JarVibeClient.accentIndex = root.accent;
         }
+        FpsBoostModule.savedVsync = root.boostVsync;
+        FpsBoostModule.savedLimit = root.boostLimit;
+        CloudsOffModule.savedClouds = root.boostClouds;
         for (Map.Entry<String, State> entry : root.modules.entrySet()) {
             Module module = modules.get(entry.getKey());
             State state = entry.getValue();
