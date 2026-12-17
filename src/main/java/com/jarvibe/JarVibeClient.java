@@ -226,7 +226,7 @@ import org.lwjgl.glfw.GLFW;
 public class JarVibeClient implements ClientModInitializer {
     public static final String MOD_ID = "jarvibe";
     public static final String CLIENT_NAME = "JarVibe";
-    public static final String VERSION = "2.7.3";
+    public static final String VERSION = "2.7.4";
     public static final int TEXT = 0xFFF3EFE8;
     public static final int MUTED = 0xFF8A857C;
     public static final int PANEL_BG = 0xE61A1A1E;
@@ -506,5 +506,11 @@ public class JarVibeClient implements ClientModInitializer {
 
         HudRenderCallback.EVENT.register((guiGraphics, deltaTracker) ->
                 ClickGuiScreen.drawHud(guiGraphics));
+
+        net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents.CLIENT_STOPPING.register(client -> {
+            for (Module module : modules.list()) {
+                module.shutdownRestore();
+            }
+        });
     }
 }

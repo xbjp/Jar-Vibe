@@ -1,7 +1,6 @@
 package com.jarvibe.feature;
 
 import com.jarvibe.module.Module;
-import net.minecraft.client.GraphicsPreset;
 import net.minecraft.client.Minecraft;
 
 public class LowSpecModule extends Module {
@@ -53,7 +52,6 @@ public class LowSpecModule extends Module {
                 saved.transparency = mc.options.improvedTransparency().get();
                 saved.cutoutLeaves = mc.options.cutoutLeaves().get();
             }
-            mc.options.graphicsPreset().set(GraphicsPreset.FAST);
             mc.options.entityShadows().set(false);
             mc.options.biomeBlendRadius().set(1);
             mc.options.entityDistanceScaling().set(Math.min(mc.options.entityDistanceScaling().get(), 0.75));
@@ -71,9 +69,6 @@ public class LowSpecModule extends Module {
         if (mc == null || mc.options == null || saved == null) {
             pendingApply = false;
             return;
-        }
-        if (saved.graphics != null) {
-            mc.options.graphicsPreset().set(GraphicsPreset.valueOf(saved.graphics));
         }
         if (saved.entityShadows != null) {
             mc.options.entityShadows().set(saved.entityShadows);

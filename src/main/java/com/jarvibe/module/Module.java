@@ -34,6 +34,15 @@ public abstract class Module {
         }
     }
 
+    public void shutdownRestore() {
+        if (enabled) {
+            try {
+                onDisabled();
+            } catch (Exception ignored) {
+            }
+        }
+    }
+
     protected void onEnabled() {
     }
 
