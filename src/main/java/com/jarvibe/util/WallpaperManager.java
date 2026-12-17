@@ -1,7 +1,6 @@
 package com.jarvibe.util;
 
 import com.mojang.blaze3d.platform.NativeImage;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.texture.DynamicTexture;
@@ -14,8 +13,6 @@ import java.nio.file.Path;
 
 public final class WallpaperManager {
     public static final Identifier ID = Identifier.fromNamespaceAndPath("jarvibe", "wallpaper");
-    private static final Path FILE = FabricLoader.getInstance().getConfigDir()
-            .resolve("jar-vibe").resolve("wallpaper.png");
 
     private static long lastLoaded = Long.MIN_VALUE;
 
@@ -23,10 +20,11 @@ public final class WallpaperManager {
     }
 
     public static Path file() {
-        return FILE;
+        return com.jarvibe.config.Config.directory().resolve("wallpaper.png");
     }
 
     public static boolean ready() {
+        Path FILE = file();
         if (!Files.exists(FILE)) {
             return false;
         }

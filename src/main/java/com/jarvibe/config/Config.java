@@ -22,14 +22,50 @@ import com.google.gson.reflect.TypeToken;
 
 public class Config {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    private static final Path DIR = FabricLoader.getInstance().getConfigDir().resolve("jar-vibe");
+    private static final Path DIR = FabricLoader.getInstance().getGameDir().resolve("JarVibe");
     private static final Path PATH = DIR.resolve("config.json");
     private static final Path BACKUP = DIR.resolve("config.json.bak");
     private static final Path TMP = DIR.resolve("config.json.tmp");
+    private static final Path MARKER = DIR.resolve(".migrated");
+    private static final Path LEGACY_DIR = FabricLoader.getInstance().getConfigDir().resolve("jar-vibe");
     private static final Path LEGACY_PATH = FabricLoader.getInstance().getConfigDir().resolve("jarvibe.json");
+    private static boolean migrated = false;
 
     public static Path directory() {
+        ensureMigrated();
         return DIR;
+    }
+
+    public static synchronized void ensureMigrated() {
+        if (migrated) {
+            return;
+        }
+        migrated = true;
+        try {
+            Files.createDirectories(DIR);
+            if (Files.exists(MARKER)) {
+                return;
+            }
+            copyIfMissing(LEGACY_DIR.resolve("config.json"), PATH);
+            copyIfMissing(LEGACY_DIR.resolve("config.json.bak"), BACKUP);
+            copyIfMissing(LEGACY_DIR.resolve("wallpaper.png"), DIR.resolve("wallpaper.png"));
+            if (!Files.exists(PATH)) {
+                copyIfMissing(LEGACY_PATH, PATH);
+            }
+            Files.writeString(MARKER, "ok");
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    private static void copyIfMissing(Path from, Path to) {
+        try {
+            if (Files.exists(from) && !Files.exists(to)) {
+                Files.copy(from, to);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     public static class State {
@@ -50,6 +86,7 @@ public class Config {
     }
 
     public static void save(ModuleManager modules) {
+        ensureMigrated();
         Root root = new Root();
         root.accent = JarVibeClient.accentIndex;
         root.menuTab = ClickGuiScreen.selectedTab;
@@ -101,6 +138,7 @@ public class Config {
     }
 
     public static void load(ModuleManager modules) {
+        ensureMigrated();
         Path source = PATH;
         if (!Files.exists(PATH) && Files.exists(LEGACY_PATH)) {
             source = LEGACY_PATH;

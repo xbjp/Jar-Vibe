@@ -384,9 +384,9 @@ public class ClickGuiScreen extends Screen {
 
         g.drawString(font, "Menu key: Right Shift", x, y, 0xFF8B867E, false);
         y += 11;
-        g.drawString(font, "Wallpaper: config/jar-vibe/wallpaper.png", x, y, 0xFF8B867E, false);
+        g.drawString(font, "Wallpaper: JarVibe/wallpaper.png", x, y, 0xFF8B867E, false);
         y += 11;
-        g.drawString(font, "Config: config/jar-vibe/config.json", x, y, 0xFF8B867E, false);
+        g.drawString(font, "Config: JarVibe/config.json", x, y, 0xFF8B867E, false);
         y += 13;
         g.drawString(font, "works on Pojav / mobile launchers", x, y, 0xFF5F5B54, false);
     }

@@ -199,7 +199,7 @@ final class BuildDescriptions {
                 Map.entry("No Menu Blur", "Disables menu background blur"),
                 Map.entry("No Screen Effects", "Removes hurt and portal distortion"),
                 Map.entry("Cinematic", "Smooth cinematic camera"),
-                Map.entry("Custom Menu", "Wallpaper from config/jar-vibe/"),
+                Map.entry("Custom Menu", "Wallpaper from the JarVibe folder"),
                 Map.entry("Low Fire", "Shrinks the fire overlay"),
                 Map.entry("No Fire Overlay", "Removes the fire overlay"),
                 Map.entry("No Hurt Cam", "Removes damage camera shake"),
