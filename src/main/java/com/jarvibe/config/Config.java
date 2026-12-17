@@ -24,6 +24,8 @@ public class Config {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final Path DIR = FabricLoader.getInstance().getConfigDir().resolve("jar-vibe");
     private static final Path PATH = DIR.resolve("config.json");
+    private static final Path BACKUP = DIR.resolve("config.json.bak");
+    private static final Path TMP = DIR.resolve("config.json.tmp");
     private static final Path LEGACY_PATH = FabricLoader.getInstance().getConfigDir().resolve("jarvibe.json");
 
     public static Path directory() {
@@ -67,9 +69,34 @@ public class Config {
         }
         try {
             Files.createDirectories(DIR);
-            Files.writeString(PATH, GSON.toJson(root));
+            String json = GSON.toJson(root);
+            if (Files.exists(PATH)) {
+                try {
+                    Files.copy(PATH, BACKUP, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                } catch (IOException ignored) {
+                }
+            }
+            Files.writeString(TMP, json);
+            try {
+                Files.move(TMP, PATH, java.nio.file.StandardCopyOption.REPLACE_EXISTING,
+                        java.nio.file.StandardCopyOption.ATOMIC_MOVE);
+            } catch (java.nio.file.AtomicMoveNotSupportedException e) {
+                Files.move(TMP, PATH, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            }
         } catch (IOException e) {
             e.printStackTrace();
+        }
+    }
+
+    private static Root read(Path path) {
+        if (!Files.exists(path)) {
+            return null;
+        }
+        try {
+            return GSON.fromJson(Files.readString(path), Root.class);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
         }
     }
 
@@ -78,15 +105,9 @@ public class Config {
         if (!Files.exists(PATH) && Files.exists(LEGACY_PATH)) {
             source = LEGACY_PATH;
         }
-        if (!Files.exists(source)) {
-            return;
-        }
-        Root root;
-        try {
-            root = GSON.fromJson(Files.readString(source), Root.class);
-        } catch (Exception e) {
-            e.printStackTrace();
-            return;
+        Root root = read(source);
+        if (root == null && source != PATH && Files.exists(BACKUP)) {
+            root = read(BACKUP);
         }
         if (root == null) {
             return;

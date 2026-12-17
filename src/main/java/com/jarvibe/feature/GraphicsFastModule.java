@@ -2,9 +2,14 @@ package com.jarvibe.feature;
 
 import com.jarvibe.module.Module;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.CloudStatus;
+import net.minecraft.server.level.ParticleStatus;
 
 public class GraphicsFastModule extends Module {
-    private static net.minecraft.client.GraphicsPreset savedValue = null;
+    private static ParticleStatus savedParticles = null;
+    private static CloudStatus savedClouds = null;
+    private static Integer savedMipmap = null;
+    private static Double savedEntityDistance = null;
     private boolean pendingApply = false;
 
     public GraphicsFastModule() {
@@ -32,21 +37,48 @@ public class GraphicsFastModule extends Module {
             if (!pendingApply) {
                 return;
             }
-            if (savedValue == null) {
-                savedValue = mc.options.graphicsPreset().get();
+            if (savedParticles == null) {
+                savedParticles = mc.options.particles().get();
             }
-            mc.options.graphicsPreset().set(net.minecraft.client.GraphicsPreset.FAST);
+            if (savedClouds == null) {
+                savedClouds = mc.options.cloudStatus().get();
+            }
+            if (savedMipmap == null) {
+                savedMipmap = mc.options.mipmapLevels().get();
+            }
+            if (savedEntityDistance == null) {
+                savedEntityDistance = mc.options.entityDistanceScaling().get();
+            }
+            mc.options.particles().set(ParticleStatus.MINIMAL);
+            mc.options.cloudStatus().set(CloudStatus.FAST);
+            mc.options.mipmapLevels().set(0);
+            mc.options.entityDistanceScaling().set(0.75D);
             pendingApply = false;
-        } else if (savedValue != null) {
+        } else if (savedParticles != null || savedClouds != null) {
             restore();
         }
     }
 
     private void restore() {
         Minecraft mc = Minecraft.getInstance();
-        if (mc != null && mc.options != null && savedValue != null) {
-            mc.options.graphicsPreset().set(savedValue);
-            savedValue = null;
+        if (mc == null || mc.options == null) {
+            return;
+        }
+        if (savedParticles != null) {
+            mc.options.particles().set(savedParticles);
+            savedParticles = null;
+        }
+        if (savedClouds != null) {
+            mc.options.cloudStatus().set(savedClouds);
+            savedClouds = null;
+        }
+        if (savedMipmap != null) {
+            mc.options.mipmapLevels().set(savedMipmap);
+            savedMipmap = null;
+        }
+        if (savedEntityDistance != null) {
+            mc.options.entityDistanceScaling().set(savedEntityDistance);
+            savedEntityDistance = null;
         }
         pendingApply = false;
     }
