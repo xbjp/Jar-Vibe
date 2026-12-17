@@ -66,7 +66,7 @@ import org.lwjgl.glfw.GLFW;
 public class JarVibeClient implements ClientModInitializer {
     public static final String MOD_ID = "jarvibe";
     public static final String CLIENT_NAME = "JarVibe";
-    public static final String VERSION = "2.1.1";
+    public static final String VERSION = "2.2.0";
     public static final int TEXT = 0xFFF3EFE8;
     public static final int MUTED = 0xFF8A857C;
     public static final int PANEL_BG = 0xF014120F;
