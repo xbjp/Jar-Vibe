@@ -102,7 +102,6 @@ public class ClickGuiScreen extends Screen {
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        renderBackground(g, mouseX, mouseY, partialTick);
         g.fill(0, 0, width, height, 0xD00C0B0A);
         int accent = JarVibeClient.getAccent();
 
