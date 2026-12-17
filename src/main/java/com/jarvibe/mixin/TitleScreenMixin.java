@@ -22,9 +22,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class TitleScreenMixin extends Screen {
     private static final String[] SPLASHES = {
             "Also try Vanilla!", "Built on Fabric!", "Punch those FPS!", "Right Shift opens the menu!",
-            "Mobile ready!", "Vibe responsibly!", "Now with 49 modules!"
+            "Mobile ready!", "Vibe responsibly!", "Now with 109 modules!"
     };
-    private static final String[] LABELS = {"Singleplayer", "Multiplayer", "Options...", "Quit Game"};
+    private static final String[] LABELS = {"SINGLEPLAYER", "MULTIPLAYER", "Options...", "Quit Game"};
 
     protected TitleScreenMixin(Component title) {
         super(title);
@@ -60,7 +60,8 @@ public abstract class TitleScreenMixin extends Screen {
         g.pose().pushMatrix();
         g.pose().scale(ts, ts);
         g.drawString(f, "JARVIBE", (int) ((this.width - nameW * ts) / (2 * ts)) + 1, (int) ((ty + 1) / ts), 0xFF000000, true);
-        g.drawString(f, "JARVIBE", (int) ((this.width - nameW * ts) / (2 * ts)), (int) (ty / ts), accent, true);
+        g.drawString(f, "JAR", (int) ((this.width - nameW * ts) / (2 * ts)), (int) (ty / ts), accent, true);
+        g.drawString(f, "VIBE", (int) ((this.width - nameW * ts) / (2 * ts)) + f.width("JAR"), (int) (ty / ts), 0xFFF3EFE8, true);
         g.pose().popMatrix();
 
         int titleBottom = ty + (int) (9 * ts);
@@ -77,9 +78,10 @@ public abstract class TitleScreenMixin extends Screen {
         for (int i = 0; i < rects.length; i++) {
             int[] r = rects[i];
             boolean hov = mouseX >= r[0] && mouseX < r[0] + r[2] && mouseY >= r[1] && mouseY < r[1] + r[3];
-            int fill = hov ? accent : 0xB314120F;
-            int text = hov ? 0xFF16110C : 0xFFF2EDE7;
-            int outline = (accent & 0x00FFFFFF) | (hov ? 0xFF000000 : 0x70000000);
+            boolean primary = i < 2;
+            int fill = primary ? (hov ? accent : 0xB314120F) : (hov ? 0xFF3A342C : 0xB30E0C0A);
+            int text = primary ? (hov ? 0xFF16110C : accent) : (hov ? 0xFFF2EDE7 : 0xFF9A938B);
+            int outline = primary ? accent : ((accent & 0x00FFFFFF) | 0x50000000);
             g.fill(r[0], r[1], r[0] + r[2], r[1] + r[3], fill);
             g.renderOutline(r[0], r[1], r[2], r[3], outline);
             g.drawCenteredString(f, LABELS[i], r[0] + r[2] / 2, r[1] + (r[3] - 8) / 2, text);
@@ -125,26 +127,20 @@ public abstract class TitleScreenMixin extends Screen {
     }
 
     private int[][] jarvibe$rects() {
-        boolean grid = this.width < 230;
-        int bh = this.height < 130 ? 14 : 20;
-        int gap = this.height < 130 ? 3 : 4;
-        int bw = Math.min(grid ? 170 : 200, this.width - 24);
+        int bw = Math.min(190, this.width - 24);
         int bx = (this.width - bw) / 2;
+        int bigH = this.height < 130 ? 14 : 17;
+        int smallH = this.height < 130 ? 12 : 14;
+        int gap = 4;
+        int total = bigH * 2 + gap * 2 + smallH;
+        int top = Math.max(this.height - 16 - total, 36);
         int[][] rects = new int[4][4];
-        int total = grid ? 2 * bh + gap : 4 * bh + 3 * gap;
-        int top = this.height - 16 - total;
-        top = Math.max(top, 34);
-        if (grid) {
-            int cw = (bw - gap) / 2;
-            rects[0] = new int[]{bx, top, cw, bh};
-            rects[1] = new int[]{bx + cw + gap, top, bw - cw - gap, bh};
-            rects[2] = new int[]{bx, top + bh + gap, cw, bh};
-            rects[3] = new int[]{bx + cw + gap, top + bh + gap, bw - cw - gap, bh};
-        } else {
-            for (int i = 0; i < 4; i++) {
-                rects[i] = new int[]{bx, top + i * (bh + gap), bw, bh};
-            }
-        }
+        rects[0] = new int[]{bx, top, bw, bigH};
+        rects[1] = new int[]{bx, top + bigH + gap, bw, bigH};
+        int half = (bw - gap) / 2;
+        int smallY = top + (bigH + gap) * 2;
+        rects[2] = new int[]{bx, smallY, half, smallH};
+        rects[3] = new int[]{bx + half + gap, smallY, bw - half - gap, smallH};
         return rects;
     }
 }
