@@ -43,10 +43,40 @@ public class ClickGuiScreen extends Screen {
             Map.entry("Durability", "Held item durability, color-coded"),
             Map.entry("Session", "Time since you joined"),
             Map.entry("Keystrokes", "WASD, Space and mouse button display"),
+            Map.entry("Health", "Current and max hearts"),
+            Map.entry("Hunger", "Food points out of 20"),
+            Map.entry("Saturation", "Saturation level"),
+            Map.entry("Air", "Breath bubbles while underwater"),
+            Map.entry("XP Level", "Current experience level"),
+            Map.entry("XP Progress", "Progress to next level"),
+            Map.entry("Held Item", "Name of the item in your main hand"),
+            Map.entry("Offhand", "Item in your offhand"),
+            Map.entry("Item Count", "Stack size of held item"),
+            Map.entry("Arrows", "Arrows in your inventory"),
+            Map.entry("Totems", "Totems of Undying you carry"),
+            Map.entry("Compass", "Cardinal direction and degrees"),
+            Map.entry("Look", "Yaw and pitch angles"),
+            Map.entry("Block Light", "Light level at your position, red when mobs can spawn"),
+            Map.entry("Block Below", "Block you are standing on"),
+            Map.entry("Block XYZ", "Block-precision coordinates"),
+            Map.entry("Chunk", "Chunk coordinates"),
+            Map.entry("Nether Coords", "Nether/Overworld coordinate conversion"),
+            Map.entry("Dimension", "Current dimension"),
+            Map.entry("Entities", "Entities within 32 blocks"),
+            Map.entry("Players", "Players online on the server"),
+            Map.entry("Game Mode", "Your game mode"),
+            Map.entry("Team", "Scoreboard team name"),
+            Map.entry("Weather", "Clear, rain or thunder"),
+            Map.entry("Effects", "Active potion effects"),
+            Map.entry("RAM", "Client memory usage"),
+            Map.entry("Date", "Real-world date"),
             Map.entry("FPS Boost", "Disables vsync, caps framerate at 260"),
             Map.entry("Low Spec Mode", "Fast graphics, no shadows or vignette, low blend"),
             Map.entry("Clouds Off", "Turns clouds off, big FPS gain"),
             Map.entry("Particles Off", "Blocks world particles"),
+            Map.entry("No Menu Blur", "Disables menu background blur, faster menus"),
+            Map.entry("No Screen Effects", "Removes hurt and portal screen distortion"),
+            Map.entry("Cinematic", "Smooth cinematic camera"),
             Map.entry("Custom Menu", "Menu background from config/jar-vibe/wallpaper.png")
     );
 
@@ -296,11 +326,11 @@ public class ClickGuiScreen extends Screen {
     }
 
     private void resetHudLayout() {
-        int y = 6;
+        int i = 0;
         for (HudModule module : JarVibeClient.modules.hudModules()) {
-            module.x = 6;
-            module.y = y;
-            y += 18;
+            module.x = 6 + (i / 20) * 120;
+            module.y = 6 + (i % 20) * 16;
+            i++;
         }
     }
 

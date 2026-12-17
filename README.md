@@ -14,6 +14,9 @@ A client-style Fabric mod for **Minecraft 1.21.11** (Java 21): full-screen clien
 
 ### HUD modules (14)
 Watermark · FPS · Coordinates · Ping · Clock · CPS · Armor · Speed · Server · Biome · World Time · Durability · Session · Keystrokes
+Health · Hunger · Saturation · Air · XP Level · XP Progress · Held Item · Offhand · Item Count · Arrows · Totems
+Compass · Look · Block Light · Block Below · Block XYZ · Chunk · Nether Coords · Dimension · Entities · Players
+Game Mode · Team · Weather · Effects · RAM · Date
 
 All HUD elements are clamped to the screen — nothing goes off-screen on mobile.
 
@@ -31,7 +34,7 @@ All HUD elements are clamped to the screen — nothing goes off-screen on mobile
 
 1. Install the [Fabric Loader](https://fabricmc.net/use/) for 1.21.11.
 2. Download [Fabric API](https://modrinth.com/mod/fabric-api) for 1.21.11 into `mods/`.
-3. Drop `mexics-2.0.0.jar` (from the releases page or `releases/`) into `mods/`.
+3. Drop `jarvibe-2.1.0.jar` (from the releases page or `releases/`) into `mods/`.
 
 ## Config
 
@@ -49,7 +52,7 @@ Everything (module states, keybinds, accent, boost snapshots, menu tab) is store
 
 ```bash
 ./gradlew build
-# jar at build/libs/jarvibe-2.0.2.jar
+# jar at build/libs/jarvibe-2.1.0.jar
 ```
 
 ## License
