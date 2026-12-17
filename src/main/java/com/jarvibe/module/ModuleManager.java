@@ -51,6 +51,7 @@ public class ModuleManager {
     public void renderAll(GuiGraphics g, Minecraft mc) {
         for (Module module : modules.values()) {
             if (module instanceof HudModule hudModule && hudModule.enabled) {
+                hudModule.clampToScreen(mc);
                 hudModule.render(g, mc);
             }
         }

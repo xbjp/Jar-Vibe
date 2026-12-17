@@ -18,6 +18,23 @@ public abstract class HudModule extends Module {
 
     public abstract void render(GuiGraphics g, Minecraft mc);
 
+    public void clampToScreen(Minecraft mc) {
+        int screenW = mc.getWindow().getGuiScaledWidth();
+        int screenH = mc.getWindow().getGuiScaledHeight();
+        if (x < 2) {
+            x = 2;
+        }
+        if (y < 2) {
+            y = 2;
+        }
+        if (x > screenW - width - 2) {
+            x = Math.max(2, screenW - width - 2);
+        }
+        if (y > screenH - height - 2) {
+            y = Math.max(2, screenH - height - 2);
+        }
+    }
+
     protected void panel(GuiGraphics g, Minecraft mc, String text, int color) {
         width = mc.font.width(text) + 10;
         height = mc.font.lineHeight + 5;

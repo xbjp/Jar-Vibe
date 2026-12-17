@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "jarvibe",
   "version": "${version}",
-  "name": "JarVibe",
-  "description": "Lunar-style HUD and ClickGUI for Minecraft 1.21.11. Cosmetic/utility only.",
+  "name": "Mexics Client",
+  "description": "Mexics Client: HUD, performance boost and full client menu for Minecraft 1.21.11. Works on mobile launchers.",
   "authors": [
     "xbjp"
   ],

@@ -12,7 +12,7 @@ public class WatermarkModule extends HudModule {
 
     @Override
     public void render(GuiGraphics g, Minecraft mc) {
-        String text = "JarVibe " + JarVibeClient.VERSION;
+        String text = JarVibeClient.CLIENT_NAME + " " + JarVibeClient.VERSION;
         width = mc.font.width(text) + 12;
         height = mc.font.lineHeight + 6;
         drawPanelBg(g, x, y, width, height, false);

@@ -33,10 +33,7 @@ public class Config {
 
     public static class Root {
         public int accent = 0;
-        public int hudPanelX = 24;
-        public int hudPanelY = 24;
-        public int perfPanelX = 190;
-        public int perfPanelY = 24;
+        public int menuTab = 0;
         public Boolean boostVsync = null;
         public Integer boostLimit = null;
         public String boostClouds = null;
@@ -47,10 +44,7 @@ public class Config {
     public static void save(ModuleManager modules) {
         Root root = new Root();
         root.accent = JarVibeClient.accentIndex;
-        root.hudPanelX = ClickGuiScreen.hudPanelX;
-        root.hudPanelY = ClickGuiScreen.hudPanelY;
-        root.perfPanelX = ClickGuiScreen.perfPanelX;
-        root.perfPanelY = ClickGuiScreen.perfPanelY;
+        root.menuTab = ClickGuiScreen.selectedTab;
         root.boostVsync = FpsBoostModule.savedVsync;
         root.boostLimit = FpsBoostModule.savedLimit;
         root.boostClouds = CloudsOffModule.savedClouds;
@@ -94,10 +88,7 @@ public class Config {
         FpsBoostModule.savedLimit = root.boostLimit;
         CloudsOffModule.savedClouds = root.boostClouds;
         LowSpecModule.saved = root.lowSpec;
-        ClickGuiScreen.hudPanelX = root.hudPanelX;
-        ClickGuiScreen.hudPanelY = root.hudPanelY;
-        ClickGuiScreen.perfPanelX = root.perfPanelX;
-        ClickGuiScreen.perfPanelY = root.perfPanelY;
+        ClickGuiScreen.selectedTab = Math.max(0, Math.min(root.menuTab, 2));
         for (Map.Entry<String, State> entry : root.modules.entrySet()) {
             Module module = modules.get(entry.getKey());
             State state = entry.getValue();
