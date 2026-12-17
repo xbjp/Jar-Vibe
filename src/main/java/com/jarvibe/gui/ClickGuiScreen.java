@@ -46,6 +46,7 @@ public class ClickGuiScreen extends Screen {
     private final StringBuilder searchText = new StringBuilder();
 
     private int winX, winY, winW, winH;
+    private boolean positioned = false;
     private boolean windowDragging = false;
     private int dragStartX = 0;
     private int dragStartY = 0;
@@ -63,16 +64,21 @@ public class ClickGuiScreen extends Screen {
             return;
         }
         ClickCounter.update(mc.getWindow().handle());
-        JarVibeClient.modules.renderAll(g, mc);
+        if (com.jarvibe.hud.HudLayoutEditor.active) {
+            com.jarvibe.hud.HudLayoutEditor.render(g, mc);
+        } else {
+            JarVibeClient.modules.renderAll(g, mc);
+        }
         Toasts.render(g, mc);
     }
 
     private void layoutWindow() {
         winW = Math.min(250, Math.max(120, width - 12));
         winH = Math.min(190, Math.max(60, height - 10));
-        if (winX <= 0 && winY <= 0) {
-            winX = (width - winW) / 2;
-            winY = (height - winH) / 2;
+        if (!positioned) {
+            positioned = true;
+            winX = Math.max(2, width - winW - 6);
+            winY = Math.max(2, (height - winH) / 2);
         }
         winX = Math.max(0, Math.min(winX, width - winW));
         winY = Math.max(0, Math.min(winY, height - winH));
@@ -175,27 +181,34 @@ public class ClickGuiScreen extends Screen {
 
         int bw = Math.min(130, contentW() - 12);
         int bx = cx - bw / 2;
-        int by = winY + 64;
+        int by = winY + 62;
         int[] hovers = hoverState(mouseX, mouseY, bx, by, bw);
-        g.fill(bx, by, bx + bw, by + 15, hovers[0] == 1 ? accent : JarVibeClient.ROW_BG);
-        g.fill(bx, by, bx + 2, by + 15, accent);
-        g.drawCenteredString(font, "OPEN MODS", cx, by + 4, hovers[0] == 1 ? 0xFF0C0B0A : JarVibeClient.TEXT);
-        by += 19;
-        g.fill(bx, by, bx + bw, by + 15, hovers[1] == 1 ? accent : JarVibeClient.ROW_BG);
-        g.fill(bx, by, bx + 2, by + 15, accent);
-        g.drawCenteredString(font, "SETTINGS", cx, by + 4, hovers[1] == 1 ? 0xFF0C0B0A : JarVibeClient.TEXT);
+        g.fill(bx, by, bx + bw, by + 14, hovers[0] == 1 ? accent : JarVibeClient.ROW_BG);
+        g.fill(bx, by, bx + 2, by + 14, accent);
+        g.drawCenteredString(font, "OPEN MODS", cx, by + 3, hovers[0] == 1 ? 0xFF0C0B0A : JarVibeClient.TEXT);
+        by += 17;
+        g.fill(bx, by, bx + bw, by + 14, hovers[1] == 1 ? accent : JarVibeClient.ROW_BG);
+        g.fill(bx, by, bx + 2, by + 14, accent);
+        g.drawCenteredString(font, "EDIT HUD LAYOUT", cx, by + 3, hovers[1] == 1 ? 0xFF0C0B0A : JarVibeClient.TEXT);
+        by += 17;
+        g.fill(bx, by, bx + bw, by + 14, hovers[2] == 1 ? accent : JarVibeClient.ROW_BG);
+        g.fill(bx, by, bx + 2, by + 14, accent);
+        g.drawCenteredString(font, "SETTINGS", cx, by + 3, hovers[2] == 1 ? 0xFF0C0B0A : JarVibeClient.TEXT);
         g.drawCenteredString(font, "Right Shift closes · drag the title bar", cx, winY + winH - 10,
                 JarVibeClient.MUTED);
     }
 
     private int[] hoverState(int mouseX, int mouseY, int bx, int by, int bw) {
-        int[] r = new int[2];
+        int[] r = new int[3];
         if (mouseX >= bx && mouseX <= bx + bw) {
-            if (mouseY >= by && mouseY <= by + 15) {
+            if (mouseY >= by && mouseY <= by + 14) {
                 r[0] = 1;
             }
-            if (mouseY >= by + 19 && mouseY <= by + 34) {
+            if (mouseY >= by + 17 && mouseY <= by + 31) {
                 r[1] = 1;
+            }
+            if (mouseY >= by + 34 && mouseY <= by + 48) {
+                r[2] = 1;
             }
         }
         return r;
@@ -348,6 +361,11 @@ public class ClickGuiScreen extends Screen {
         y += (swH + 4) * 2 + 6;
 
         int resetW = Math.min(130, contentW() - 14);
+        boolean editHover = mouseX >= x && mouseX <= x + resetW && mouseY >= y && mouseY <= y + 15;
+        g.fill(x, y, x + resetW, y + 15, editHover ? 0xFF3A342C : JarVibeClient.ROW_BG);
+        g.fill(x, y, x + 2, y + 15, accent);
+        g.drawString(font, "Edit HUD Layout", x + 8, y + 4, JarVibeClient.TEXT, true);
+        y += 18;
         boolean resetHover = mouseX >= x && mouseX <= x + resetW && mouseY >= y && mouseY <= y + 15;
         g.fill(x, y, x + resetW, y + 15, resetHover ? 0xFF3A342C : JarVibeClient.ROW_BG);
         g.fill(x, y, x + 2, y + 15, accent);
@@ -437,14 +455,20 @@ public class ClickGuiScreen extends Screen {
         if (selectedTab == PAGE_HOME) {
             int bw = Math.min(130, contentW() - 12);
             int bx = contentX() + contentW() / 2 - bw / 2;
-            int by = winY + 64;
+            int by = winY + 62;
             if (mouseX >= bx && mouseX <= bx + bw) {
-                if (mouseY >= by && mouseY <= by + 15) {
+                if (mouseY >= by && mouseY <= by + 14) {
                     selectedTab = PAGE_MODS;
                     scrollY = 0;
                     return true;
                 }
-                if (mouseY >= by + 19 && mouseY <= by + 34) {
+                if (mouseY >= by + 17 && mouseY <= by + 31) {
+                    onClose();
+                    com.jarvibe.hud.HudLayoutEditor.active = true;
+                    Toasts.add("Edit HUD: drag panels, tap DONE");
+                    return true;
+                }
+                if (mouseY >= by + 34 && mouseY <= by + 48) {
                     selectedTab = PAGE_SETTINGS;
                     scrollY = 0;
                     return true;
@@ -523,21 +547,22 @@ public class ClickGuiScreen extends Screen {
         int resetY = y + (swH + 4) * 2 + 6;
         int resetW = Math.min(130, contentW() - 14);
         if (mouseX >= x && mouseX <= x + resetW && mouseY >= resetY && mouseY <= resetY + 15) {
-            resetHudLayout();
-            Toasts.add("HUD layout reset");
+            onClose();
+            com.jarvibe.hud.HudLayoutEditor.active = true;
+            Toasts.add("Edit HUD: drag panels, tap DONE");
+            return true;
+        }
+        if (mouseX >= x && mouseX <= x + resetW && mouseY >= resetY + 18 && mouseY <= resetY + 33) {
+            com.jarvibe.hud.HudLayoutEditor.autoArrange(JarVibeClient.modules.hudModules(), width, height);
             Config.save(JarVibeClient.modules);
+            Toasts.add("HUD layout reset");
             return true;
         }
         return true;
     }
 
     private void resetHudLayout() {
-        int i = 0;
-        for (HudModule module : JarVibeClient.modules.hudModules()) {
-            module.x = 6 + (i / 20) * 120;
-            module.y = 6 + (i % 20) * 16;
-            i++;
-        }
+        com.jarvibe.hud.HudLayoutEditor.autoArrange(JarVibeClient.modules.hudModules(), width, height);
     }
 
     private int clampScroll(int value, int contentH, int availH) {

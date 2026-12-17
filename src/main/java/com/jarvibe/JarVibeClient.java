@@ -127,7 +127,7 @@ import org.lwjgl.glfw.GLFW;
 public class JarVibeClient implements ClientModInitializer {
     public static final String MOD_ID = "jarvibe";
     public static final String CLIENT_NAME = "JarVibe";
-    public static final String VERSION = "2.4.0";
+    public static final String VERSION = "2.5.0";
     public static final int TEXT = 0xFFF3EFE8;
     public static final int MUTED = 0xFF8A857C;
     public static final int PANEL_BG = 0xF014120F;
@@ -139,6 +139,7 @@ public class JarVibeClient implements ClientModInitializer {
     public static int accentIndex = 0;
 
     public static ModuleManager modules;
+    private static boolean arranged = false;
     private static final KeyMapping.Category KEY_CATEGORY =
             KeyMapping.Category.register(Identifier.fromNamespaceAndPath(MOD_ID, "main"));
     private static KeyMapping openGuiKey;
@@ -270,8 +271,6 @@ public class JarVibeClient implements ClientModInitializer {
             hud.y = 6 + (hudIndex % 20) * 16;
             hudIndex++;
         }
-        Config.load(modules);
-        Config.save(modules);
 
         openGuiKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.jarvibe.clickgui",
@@ -281,6 +280,17 @@ public class JarVibeClient implements ClientModInitializer {
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            if (!arranged) {
+                arranged = true;
+                try {
+                    com.jarvibe.hud.HudLayoutEditor.autoArrange(modules.hudModules(),
+                            client.getWindow().getGuiScaledWidth(),
+                            client.getWindow().getGuiScaledHeight());
+                } catch (Exception ignored) {
+                }
+                Config.load(modules);
+                Config.save(modules);
+            }
             while (openGuiKey.consumeClick()) {
                 client.setScreen(new ClickGuiScreen());
             }
