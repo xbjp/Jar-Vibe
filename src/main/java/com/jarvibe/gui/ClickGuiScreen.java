@@ -473,9 +473,8 @@ public class ClickGuiScreen extends Screen {
                     return true;
                 }
                 if (mouseY >= by + 17 && mouseY <= by + 31) {
-                    onClose();
-                    com.jarvibe.hud.HudLayoutEditor.active = true;
-                    Toasts.add("Edit HUD: drag panels, tap DONE");
+                    Config.save(JarVibeClient.modules);
+                    minecraft.setScreen(new HudEditScreen());
                     return true;
                 }
                 if (mouseY >= by + 34 && mouseY <= by + 48) {
@@ -555,9 +554,8 @@ public class ClickGuiScreen extends Screen {
         int resetY = y + (swH + 4) * 2 + 6;
         int resetW = Math.min(132, contentW() - 14);
         if (Ui.inRect(mouseX, mouseY, x, resetY, resetW, 15)) {
-            onClose();
-            com.jarvibe.hud.HudLayoutEditor.active = true;
-            Toasts.add("Edit HUD: drag panels, tap DONE");
+            Config.save(JarVibeClient.modules);
+            minecraft.setScreen(new HudEditScreen());
             return true;
         }
         if (Ui.inRect(mouseX, mouseY, x, resetY + 18, resetW, 15)) {
