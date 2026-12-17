@@ -25,13 +25,17 @@ All HUD elements are clamped to the screen — nothing goes off-screen on mobile
 
 ### Look
 - Dark warm-black theme with **Sunset orange** accent (6 more accents in Settings)
-- **Custom Menu** wallpaper: drop a PNG in `.minecraft/config/jarvibe/wallpaper.png`, enable Custom Menu in Performance
+- **Custom Menu** wallpaper: drop a PNG in `.minecraft/config/jar-vibe/wallpaper.png`, enable Custom Menu in Performance
 
 ## Install
 
 1. Install the [Fabric Loader](https://fabricmc.net/use/) for 1.21.11.
 2. Download [Fabric API](https://modrinth.com/mod/fabric-api) for 1.21.11 into `mods/`.
 3. Drop `mexics-2.0.0.jar` (from the releases page or `releases/`) into `mods/`.
+
+## Config
+
+Everything (module states, keybinds, accent, boost snapshots, menu tab) is stored in `.minecraft/config/jar-vibe/config.json` — created on first launch, never deleted by the mod, so it survives reinstalling or updating the jar. The wallpaper lives in the same `jar-vibe/` folder.
 
 ## Keys
 
@@ -45,7 +49,7 @@ All HUD elements are clamped to the screen — nothing goes off-screen on mobile
 
 ```bash
 ./gradlew build
-# jar at build/libs/jarvibe-2.0.1.jar
+# jar at build/libs/jarvibe-2.0.2.jar
 ```
 
 ## License

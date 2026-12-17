@@ -83,6 +83,7 @@ public class JarVibeClient implements ClientModInitializer {
         modules.add(new ParticlesOffModule());
         modules.add(new CustomMenuModule());
         Config.load(modules);
+        Config.save(modules);
 
         openGuiKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.jarvibe.clickgui",

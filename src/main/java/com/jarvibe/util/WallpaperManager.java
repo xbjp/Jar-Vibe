@@ -15,7 +15,7 @@ import java.nio.file.Path;
 public final class WallpaperManager {
     public static final Identifier ID = Identifier.fromNamespaceAndPath("jarvibe", "wallpaper");
     private static final Path FILE = FabricLoader.getInstance().getConfigDir()
-            .resolve("jarvibe").resolve("wallpaper.png");
+            .resolve("jar-vibe").resolve("wallpaper.png");
 
     private static long lastLoaded = Long.MIN_VALUE;
 

@@ -22,7 +22,13 @@ import com.google.gson.reflect.TypeToken;
 
 public class Config {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    private static final Path PATH = FabricLoader.getInstance().getConfigDir().resolve("jarvibe.json");
+    private static final Path DIR = FabricLoader.getInstance().getConfigDir().resolve("jar-vibe");
+    private static final Path PATH = DIR.resolve("config.json");
+    private static final Path LEGACY_PATH = FabricLoader.getInstance().getConfigDir().resolve("jarvibe.json");
+
+    public static Path directory() {
+        return DIR;
+    }
 
     public static class State {
         public boolean enabled = true;
@@ -60,7 +66,7 @@ public class Config {
             root.modules.put(module.name, state);
         }
         try {
-            Files.createDirectories(PATH.getParent());
+            Files.createDirectories(DIR);
             Files.writeString(PATH, GSON.toJson(root));
         } catch (IOException e) {
             e.printStackTrace();
@@ -68,12 +74,16 @@ public class Config {
     }
 
     public static void load(ModuleManager modules) {
-        if (!Files.exists(PATH)) {
+        Path source = PATH;
+        if (!Files.exists(PATH) && Files.exists(LEGACY_PATH)) {
+            source = LEGACY_PATH;
+        }
+        if (!Files.exists(source)) {
             return;
         }
         Root root;
         try {
-            root = GSON.fromJson(Files.readString(PATH), Root.class);
+            root = GSON.fromJson(Files.readString(source), Root.class);
         } catch (Exception e) {
             e.printStackTrace();
             return;

@@ -47,7 +47,7 @@ public class ClickGuiScreen extends Screen {
             Map.entry("Low Spec Mode", "Fast graphics, no shadows or vignette, low blend"),
             Map.entry("Clouds Off", "Turns clouds off, big FPS gain"),
             Map.entry("Particles Off", "Blocks world particles"),
-            Map.entry("Custom Menu", "Menu background from config/jarvibe/wallpaper.png")
+            Map.entry("Custom Menu", "Menu background from config/jar-vibe/wallpaper.png")
     );
 
     private int scrollY = 0;
@@ -200,9 +200,11 @@ public class ClickGuiScreen extends Screen {
 
         g.drawString(font, "Menu key: Right Shift (rebind in Options > Controls)", x + 4, y + 2, JarVibeClient.MUTED, true);
         y += 12;
-        g.drawString(font, "Wallpaper: drop PNG in .minecraft/config/jarvibe/", x + 4, y + 2, JarVibeClient.MUTED, true);
+        g.drawString(font, "Wallpaper: drop PNG in .minecraft/config/jar-vibe/", x + 4, y + 2, JarVibeClient.MUTED, true);
         y += 12;
         g.drawString(font, " then enable Custom Menu in Performance", x + 4, y + 2, JarVibeClient.MUTED, true);
+        y += 14;
+        g.drawString(font, "Config saved in config/jar-vibe/config.json", x + 4, y + 2, JarVibeClient.MUTED, true);
         y += 14;
         g.drawString(font, CLIENT_FOOTER, x + 4, y + 2, JarVibeClient.MUTED, false);
     }
