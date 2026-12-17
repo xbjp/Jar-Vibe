@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "jarvibe",
+  "version": "${version}",
+  "name": "JarVibe",
+  "description": "JarVibe: HUD, performance boost and full client menu for Minecraft 1.21.11. Works on mobile launchers.",
+  "authors": [
+    "xbjp"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "mixins": [
+    "jarvibe.mixins.json"
+  ],
+  "entrypoints": {
+    "client": [
+      "com.jarvibe.JarVibeClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "fabric-api": "*",
+    "minecraft": "~1.21.11",
+    "java": ">=21"
+  }
+}
