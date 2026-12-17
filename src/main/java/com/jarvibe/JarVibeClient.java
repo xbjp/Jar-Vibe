@@ -226,15 +226,15 @@ import org.lwjgl.glfw.GLFW;
 public class JarVibeClient implements ClientModInitializer {
     public static final String MOD_ID = "jarvibe";
     public static final String CLIENT_NAME = "JarVibe";
-    public static final String VERSION = "2.6.0";
+    public static final String VERSION = "2.7.0";
     public static final int TEXT = 0xFFF3EFE8;
     public static final int MUTED = 0xFF8A857C;
-    public static final int PANEL_BG = 0xF014120F;
-    public static final int PANEL_LINE = 0xFF2E2A24;
-    public static final int ROW_BG = 0xFF1B1815;
+    public static final int PANEL_BG = 0xE61A1A1E;
+    public static final int PANEL_LINE = 0xFF2A2A30;
+    public static final int ROW_BG = 0xFF202024;
 
-    public static final int[] ACCENTS = {0xFFFF9F43, 0xFFFFB84C, 0xFFD7FF64, 0xFF64D7FF, 0xFFFF6480, 0xFFC08CFF, 0xFFF3EFE8};
-    public static final String[] ACCENT_NAMES = {"Sunset", "Amber", "Lime", "Cyan", "Red", "Purple", "White"};
+    public static final int[] ACCENTS = {0xFF4C8DFF, 0xFFFF9F43, 0xFFFFB84C, 0xFFD7FF64, 0xFF64D7FF, 0xFFFF6480, 0xFFC08CFF, 0xFFF3EFE8};
+    public static final String[] ACCENT_NAMES = {"Lunar Blue", "Sunset", "Amber", "Lime", "Cyan", "Red", "Purple", "White"};
     public static int accentIndex = 0;
 
     public static ModuleManager modules;

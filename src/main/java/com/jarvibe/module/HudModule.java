@@ -43,11 +43,8 @@ public abstract class HudModule extends Module {
     }
 
     protected void drawPanelBg(GuiGraphics g, int px, int py, int pw, int ph, boolean hovered) {
-        g.fill(px, py, px + pw, py + ph, JarVibeClient.PANEL_BG);
-        int line = hovered ? JarVibeClient.getAccent() : JarVibeClient.PANEL_LINE;
-        g.fill(px, py, px + pw, py + 1, line);
-        g.fill(px, py + ph - 1, px + pw, py + ph, line);
-        g.fill(px, py, px + 1, py + ph, line);
-        g.fill(px + pw - 1, py, px + pw, py + ph, line);
+        com.jarvibe.util.Ui.roundRect(g, px, py, pw, ph, 3, JarVibeClient.PANEL_BG);
+        com.jarvibe.util.Ui.roundRect(g, px, py, 2, ph, 1,
+                hovered ? JarVibeClient.getAccent() : (JarVibeClient.getAccent() & 0x00FFFFFF) | 0x60000000);
     }
 }

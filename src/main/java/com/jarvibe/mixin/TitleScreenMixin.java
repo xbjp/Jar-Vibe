@@ -22,7 +22,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class TitleScreenMixin extends Screen {
     private static final String[] SPLASHES = {
             "Also try Vanilla!", "Built on Fabric!", "Punch those FPS!", "Right Shift opens the menu!",
-            "Mobile ready!", "Vibe responsibly!", "Now with 109 modules!"
+            "Mobile ready!", "Vibe responsibly!", "Now with 209 modules!"
     };
     private static final String[] LABELS = {"SINGLEPLAYER", "MULTIPLAYER", "Options...", "Quit Game"};
 
@@ -56,7 +56,8 @@ public abstract class TitleScreenMixin extends Screen {
 
         float ts = this.width >= 260 ? 2.0f : 1.5f;
         int nameW = f.width("JARVIBE");
-        int ty = 3;
+        int ty = 12;
+        jarvibe$moon(g, this.width / 2 - 10, 2, accent);
         g.pose().pushMatrix();
         g.pose().scale(ts, ts);
         g.drawString(f, "JARVIBE", (int) ((this.width - nameW * ts) / (2 * ts)) + 1, (int) ((ty + 1) / ts), 0xFF000000, true);
@@ -79,11 +80,15 @@ public abstract class TitleScreenMixin extends Screen {
             int[] r = rects[i];
             boolean hov = mouseX >= r[0] && mouseX < r[0] + r[2] && mouseY >= r[1] && mouseY < r[1] + r[3];
             boolean primary = i < 2;
-            int fill = primary ? (hov ? accent : 0xB314120F) : (hov ? 0xFF3A342C : 0xB30E0C0A);
-            int text = primary ? (hov ? 0xFF16110C : accent) : (hov ? 0xFFF2EDE7 : 0xFF9A938B);
-            int outline = primary ? accent : ((accent & 0x00FFFFFF) | 0x50000000);
-            g.fill(r[0], r[1], r[0] + r[2], r[1] + r[3], fill);
-            g.renderOutline(r[0], r[1], r[2], r[3], outline);
+            int fill = primary ? (hov ? brighten(accent) : 0xE614120F) : (hov ? 0xFF323238 : 0xCC131316);
+            int text = primary ? 0xFFF3EFE8 : (hov ? 0xFFF2EDE7 : 0xFF9A938B);
+            com.jarvibe.util.Ui.roundRect(g, r[0], r[1], r[2], r[3], 4, fill);
+            if (primary) {
+                com.jarvibe.util.Ui.roundRect(g, r[0], r[1], r[2], 1, 0, (accent & 0x00FFFFFF) | 0x90000000);
+            } else {
+                com.jarvibe.util.Ui.roundOutline(g, r[0], r[1], r[2], r[3], 4,
+                        (accent & 0x00FFFFFF) | 0x50000000);
+            }
             g.drawCenteredString(f, LABELS[i], r[0] + r[2] / 2, r[1] + (r[3] - 8) / 2, text);
         }
 
@@ -124,6 +129,28 @@ public abstract class TitleScreenMixin extends Screen {
                 return;
             }
         }
+    }
+
+    private void jarvibe$moon(GuiGraphics g, int x, int y, int accent) {
+        for (int py = 0; py < 9; py++) {
+            for (int px = 0; px < 9; px++) {
+                int ax = px - 4;
+                int ay = py - 4;
+                int bx = px - 6;
+                boolean inDiscA = ax * ax + ay * ay <= 16;
+                boolean inDiscB = bx * bx + ay * ay <= 16;
+                if (inDiscA && !inDiscB) {
+                    g.fill(x + px, y + py, x + px + 1, y + py + 1, accent);
+                }
+            }
+        }
+    }
+
+    private int brighten(int color) {
+        int r = Math.min(255, ((color >> 16) & 0xFF) + 30);
+        int gr = Math.min(255, ((color >> 8) & 0xFF) + 30);
+        int b = Math.min(255, (color & 0xFF) + 30);
+        return 0xFF000000 | (r << 16) | (gr << 8) | b;
     }
 
     private int[][] jarvibe$rects() {
