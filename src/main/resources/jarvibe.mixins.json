@@ -6,7 +6,12 @@
   "client": [
     "TitleScreenMixin",
     "ParticleEngineMixin",
-    "PauseScreenMixin"
+    "PauseScreenMixin",
+    "GameRendererMixin",
+    "ScreenEffectRendererMixin",
+    "GuiMixin",
+    "ItemStackMixin",
+    "LevelRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
