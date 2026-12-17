@@ -1,4 +1,4 @@
-# Mexics Client
+# JarVibe
 
 A client-style Fabric mod for **Minecraft 1.21.11** (Java 21): full-screen client menu, HUD overlay and FPS boost stack. Built to fit small/mobile screens (PojavLauncher and friends).
 
@@ -7,10 +7,10 @@ A client-style Fabric mod for **Minecraft 1.21.11** (Java 21): full-screen clien
 ## Features
 
 ### Full-screen client menu (Right Shift)
-- Header bar, tabs (**Modules / Performance / Settings**), scrollable module rows with descriptions
+- Header bar ("JARVIBE"), tabs (**Modules / Performance / Settings**), scrollable module rows with descriptions
 - ON/OFF toggles and per-module keybind boxes — fits any screen size, drag or scroll wheel to move
 - **Settings tab**: accent color picker, "Reset HUD Layout" button
-- **Mexics Menu button** on the in-game pause menu (Esc) — keybind still works for fast open
+- **JarVibe Menu button** on the in-game pause menu (Esc) — keybind still works for fast open
 
 ### HUD modules (14)
 Watermark · FPS · Coordinates · Ping · Clock · CPS · Armor · Speed · Server · Biome · World Time · Durability · Session · Keystrokes
@@ -38,14 +38,14 @@ All HUD elements are clamped to the screen — nothing goes off-screen on mobile
 | Key | Action |
 | --- | ------ |
 | Right Shift | Open/close the client menu |
-| Esc menu → "Mexics Menu" button | Open the client menu |
+| Esc menu → "JarVibe Menu" button | Open the client menu |
 | (in menu) bind box → press key | Bind a toggle key to a module |
 
 ## Build
 
 ```bash
 ./gradlew build
-# jar at build/libs/mexics-2.0.0.jar
+# jar at build/libs/jarvibe-2.0.1.jar
 ```
 
 ## License

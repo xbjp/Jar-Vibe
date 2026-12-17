@@ -18,7 +18,7 @@ public abstract class PauseScreenMixin extends Screen {
 
     @Inject(method = "init", at = @At("TAIL"))
     private void jarvibe$menuButton(CallbackInfo ci) {
-        this.addRenderableWidget(Button.builder(Component.literal("Mexics Menu"), button -> {
+        this.addRenderableWidget(Button.builder(Component.literal("JarVibe Menu"), button -> {
             if (this.minecraft != null) {
                 this.minecraft.setScreen(new ClickGuiScreen());
             }
